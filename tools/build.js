@@ -4,15 +4,28 @@
 // Trocar a data de inicio = editar "epoch" no queue.json, sem mexer no workflow.
 const fs = require('fs');
 const path = require('path');
-const { posts, CTA, TAGS } = require('./posts');
+const { posts: base, CTA, TAGS } = require('./posts');
+const { dest } = require('./dest-posts');
+
+// Fila intercalada (13/11/2026): começa no post que já saía hoje (card-winter) e alterna antigo / passeio.
+const START = 'card-winter';
+const k = base.findIndex(p => p.slug === START);
+if (k < 0) throw new Error('START nao encontrado: ' + START);
+const old = [...base.slice(k), ...base.slice(0, k)];
+const posts = [];
+for (let i = 0; i < Math.max(old.length, dest.length); i++) {
+  if (old[i]) posts.push(old[i]);
+  if (dest[i]) posts.push(dest[i]);
+}
 
 const SITE = 'https://dayvson30-alt.github.io/ngs-social/img/';
 const ROOT = path.join(__dirname, '..');
-const EPOCH = process.env.EPOCH || '2026-10-17';
+const EPOCH = process.env.EPOCH || '2026-11-13';
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function card(p) {
+  if (p.type === 'dest') return destCard(p);
   const top = `<div class="tag">${esc(p.label)}</div><h1>${esc(p.headline)}</h1>`;
   let mid = '';
   if (p.type === 'card') mid = `<div class="accent">${esc(p.accent)}</div><p>${esc(p.body)}</p>`;
@@ -60,11 +73,38 @@ body.ph{padding:0}
     : `<main>${top}${mid}</main><footer><b>@ngsprivaterides</b><small>${sub}</small></footer>`}</body></html>`;
 }
 
+// Card de passeio: foto do lugar em cima, painel com a cor do lugar, 3 dicas numeradas.
+function destCard(c) {
+  const tag = c.kind === 'city' ? 'FLORIDA DAY TRIP' : 'WORTH THE RIDE';
+  const big = c.name.length > 18 ? 76 : c.name.length > 14 ? 84 : 112;
+  return `<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:${c.bg};color:${c.fg};font-family:Montserrat,Arial,sans-serif;display:flex;flex-direction:column}
+.ph{position:relative;height:780px;flex:none;background:url('../photos/${c.photo}') ${c.pos || 'center'}/cover no-repeat}
+.ph:after{content:'';position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(transparent,${c.bg})}
+.tag{position:absolute;left:80px;top:60px;background:${c.ac};color:${c.bg};font-weight:800;font-size:28px;letter-spacing:5px;padding:12px 24px;border-radius:10px;z-index:1}
+.cr{position:absolute;right:20px;top:16px;font-size:16px;color:#fff;text-shadow:0 1px 3px #000;z-index:1}
+.panel{flex:1;display:flex;flex-direction:column;padding:0 80px;margin-top:-40px;position:relative}
+h1{font-weight:900;font-size:${big}px;line-height:.95;letter-spacing:-2px}
+.drive{font-size:34px;font-weight:700;color:${c.ac};margin:16px 0 32px}
+ol{list-style:none;display:flex;flex-direction:column;gap:20px;flex:1}
+li{display:flex;align-items:center;gap:26px;font-size:38px;font-weight:700}
+li b{flex:none;width:62px;height:62px;border-radius:50%;background:${c.ac};color:${c.bg};display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900}
+footer{display:flex;justify-content:space-between;align-items:center;border-top:3px solid ${c.fg}33;padding:26px 0 40px}
+footer b{font-weight:800;font-size:36px}footer small{font-size:26px;font-weight:700;color:${c.ac}}
+</style></head><body><div class="ph"><div class="tag">${tag}</div>${c.credit ? `<div class="cr">${esc(c.credit)}</div>` : ''}</div>
+<div class="panel"><h1>${esc(c.name)}</h1><div class="drive">${esc(c.drive)}</div><ol>${c.items.map((t, i) => `<li><b>${i + 1}</b>${esc(t)}</li>`).join('')}</ol>
+<footer><b>@ngsprivaterides</b><small>Private ride from your door</small></footer></div></body></html>`;
+}
+
+// Foto CC BY exige crédito ao autor (também vai no card).
+const credit = p => (p.credit ? `\n\n${p.credit} (Wikimedia Commons)` : '');
+
 function caption(p, i) {
   const [first, second] = p.lang === 'pt' ? [p.pt, p.en] : [p.en, p.pt];
   const flag = p.lang === 'pt' ? '🇺🇸' : '🇧🇷';
   const cta = p.lang === 'pt' ? `${CTA.pt[0]}\n\n${CTA.en[0]}` : `${CTA.en[0]}\n\n${CTA.pt[0]}`;
-  return `${first}\n\n${flag} ${second}\n\n${cta}\n\n${TAGS[i % TAGS.length]}`;
+  return `${first}\n\n${flag} ${second}\n\n${cta}${credit(p)}\n\n${p.tags || TAGS[i % TAGS.length]}`;
 }
 
 const slugs = new Set();
@@ -77,7 +117,7 @@ for (const p of posts) {
 function gbpText(p) {
   const [first, second] = p.lang === 'pt' ? [p.pt, p.en] : [p.en, p.pt];
   const flag = p.lang === 'pt' ? '🇺🇸' : '🇧🇷';
-  return `${first}\n\n${flag} ${second}\n\nInstant quote and online booking, 24/7.`;
+  return `${first}\n\n${flag} ${second}\n\nInstant quote and online booking, 24/7.${credit(p)}`;
 }
 const PHOTOS = SITE.replace(/img\/$/, 'photos/');
 const items = posts.map((p, i) => ({
