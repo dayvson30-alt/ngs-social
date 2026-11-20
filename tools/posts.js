@@ -22,7 +22,7 @@ const posts = [
     en: `Long flight, tired kids, six suitcases. The last thing you want is to figure out a ride in the arrivals hall.\n\nBook your private ride before you fly. Price is fixed when you book, and it takes you straight to your vacation home, Disney hotel or cruise port.`,
     pt: `Voo longo, criança cansada, seis malas. A última coisa que você quer é resolver transporte no desembarque.\n\nReserve seu transfer privativo antes de embarcar. O preço fica fixo na reserva e o carro te leva direto para a casa de temporada, hotel da Disney ou porto.` },
 
-  { slug: 'price-championsgate', lang: 'en', type: 'price', photo: 'resort-road.jpg',
+  { slug: 'price-championsgate', lang: 'en', type: 'price', photo: 'championsgate-sedan.jpg',
     label: 'SAMPLE QUOTES · OCT 2026', headline: 'MCO → ChampionsGate',
     rows: [['Sedan', '$94'], ['SUV', '$124'], ['Minivan', '$138']],
     note: 'Final price depends on address, date and vehicle',
