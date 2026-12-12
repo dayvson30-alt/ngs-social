@@ -113,11 +113,6 @@ const dest = [
     en: `Mount Dora is a charming lakeside town about 45 minutes from Orlando.\n\nBrowse the antique shops, see the historic Victorian homes and stay for the sunset on Lake Dora. A relaxed day trip, door to door.`,
     pt: `Mount Dora é uma cidadezinha charmosa na beira do lago, a cerca de 45 minutos de Orlando.\n\nAntiquários no centro, casas vitorianas históricas e pôr do sol no Lake Dora. Um bate-volta tranquilo, de porta a porta.`,
     tags: '#MountDora #LakeCounty #SmallTownFlorida #OrlandoDayTrip #FloridaTravel' }, 'berry', '#ffc2d8'),
-  d({ slug: 'dest-campingworld', kind: 'spot', name: 'Camping World Stadium', drive: 'Downtown Orlando', photo: 'dest/cwstadium.jpg', credit: 'Photo: Quintin Soloviev, CC BY 4.0',
-    items: ['Bowl games and big matches', 'Concerts and major events', 'Skip stadium parking'],
-    en: `Going to a bowl game, a big match or a concert at Camping World Stadium?\n\nStadium parking and traffic take the fun out of the night. Book your private ride there and back, and let us deal with it.`,
-    pt: `Vai a um jogo, show ou grande evento no Camping World Stadium?\n\nEstacionamento e trânsito de estádio estragam a noite. Reserve a ida e a volta com transfer privativo e deixe isso com a gente.`,
-    tags: '#CampingWorldStadium #CitrusBowl #OrlandoEvents #DowntownOrlando #Orlando' }, 'black', '#ff5d3a'),
   d({ slug: 'dest-stpete', kind: 'city', name: 'St. Petersburg', drive: 'About 1h45 from Orlando', photo: 'dest/stpete.jpg',
     items: ['The St. Pete Pier', 'The Dalí Museum', 'Gulf beaches nearby'],
     en: `St. Petersburg is a great Gulf Coast escape from Orlando.\n\nWalk the St. Pete Pier, visit The Dalí Museum and finish the day at the beaches nearby. We drive both ways.`,
@@ -163,6 +158,11 @@ const dest = [
     en: `Cruising out of Port Canaveral? We take you from the airport, your hotel or your vacation home straight to your cruise terminal.\n\nSedan, SUV or minivan for the whole family's luggage. Book the ride back after the cruise too.`,
     pt: `Vai fazer cruzeiro saindo de Port Canaveral? A gente leva do aeroporto, do hotel ou da casa de temporada direto para o terminal do navio.\n\nSedan, SUV ou minivan com espaço para as malas da família. Reserve também a volta do cruzeiro.`,
     tags: '#PortCanaveral #CruiseTransfer #CruiseLife #MCO #OrlandoTravel' }, 'sky', '#0077c8'),
+  d({ slug: 'dest-campingworld', kind: 'spot', name: 'Camping World Stadium', drive: 'Downtown Orlando', photo: 'dest/cwstadium.jpg', credit: 'Photo: Quintin Soloviev, CC BY 4.0',
+    items: ['Bowl games and big matches', 'Concerts and major events', 'Skip stadium parking'],
+    en: `Going to a bowl game, a big match or a concert at Camping World Stadium?\n\nStadium parking and traffic take the fun out of the night. Book your private ride there and back, and let us deal with it.`,
+    pt: `Vai a um jogo, show ou grande evento no Camping World Stadium?\n\nEstacionamento e trânsito de estádio estragam a noite. Reserve a ida e a volta com transfer privativo e deixe isso com a gente.`,
+    tags: '#CampingWorldStadium #CitrusBowl #OrlandoEvents #DowntownOrlando #Orlando' }, 'black', '#ff5d3a'),
 ];
 
 module.exports = { dest };
